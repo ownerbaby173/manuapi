@@ -13,7 +13,7 @@ export type Page = 'dashboard' | 'api-keys' | 'verification' | 'users' | 'licens
 
 function App() {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 768);
 
   const renderPage = () => {
     switch (currentPage) {
@@ -37,8 +37,8 @@ function App() {
         isOpen={sidebarOpen}
         setIsOpen={setSidebarOpen}
       />
-      <main className={`flex-1 overflow-y-auto transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-16'}`}>
-        <div className="p-6">
+      <main className={`flex-1 overflow-y-auto transition-all duration-300 ml-16 ${sidebarOpen ? 'md:ml-64' : 'md:ml-16'}`}>
+        <div className="p-4 md:p-6">
           {renderPage()}
         </div>
       </main>
