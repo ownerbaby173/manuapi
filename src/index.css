@@ -1,47 +1,198 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@latest/latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/outfit@latest/latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/outfit@latest/latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/outfit@latest/latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Outfit", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-abyss: #070b14;
+  --color-panel: #0d1424;
+  --color-panel-2: #111a30;
+  --color-edge: #1e2a45;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
+}
+
 @layer base {
   body {
-    @apply bg-gray-900 text-white;
+    @apply bg-abyss text-slate-200 font-sans antialiased;
+  }
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
   }
 }
 
 @layer components {
   .sidebar-link {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-gray-700/50 hover:text-white transition-all duration-200 cursor-pointer;
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all duration-200 cursor-pointer;
   }
   .sidebar-link.active {
-    @apply bg-blue-600/20 text-blue-400 border-r-2 border-blue-400;
+    @apply bg-blue-500/15 text-blue-300 border-r-2 border-blue-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)];
   }
   .card {
-    @apply bg-gray-800 border border-gray-700 rounded-xl p-6;
+    @apply bg-panel/80 border border-white/10 rounded-2xl p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-24px_rgba(2,6,23,0.9)];
   }
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98] shadow-[0_8px_20px_-10px_rgba(59,130,246,0.7)];
   }
   .btn-danger {
-    @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98];
   }
   .btn-success {
-    @apply bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-[0.98];
   }
   .input-field {
-    @apply w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply w-full bg-panel-2 border border-edge rounded-lg px-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow;
   }
   .badge {
     @apply px-2 py-1 rounded-full text-xs font-medium;
   }
   .badge-active {
-    @apply bg-green-500/20 text-green-400;
+    @apply bg-emerald-500/15 text-emerald-400;
   }
   .badge-inactive {
-    @apply bg-red-500/20 text-red-400;
+    @apply bg-red-500/15 text-red-400;
   }
   .badge-expired {
-    @apply bg-yellow-500/20 text-yellow-400;
+    @apply bg-yellow-500/15 text-yellow-400;
   }
   .table-row {
-    @apply border-b border-gray-700 hover:bg-gray-700/30 transition-colors;
+    @apply border-b border-white/5 hover:bg-white/5 transition-colors;
+  }
+
+  /* ---- 3D scene utilities (index page) ---- */
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+  .perspective-900 {
+    perspective: 900px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .glass-panel {
+    @apply bg-panel/70 border border-white/10 rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-30px_rgba(2,6,23,0.95)];
+    backdrop-filter: blur(14px);
+  }
+  .grid-floor {
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.16) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(70% 70% at 50% 40%, black 30%, transparent 100%);
+  }
+  .text-glow {
+    text-shadow: 0 0 24px rgba(96, 165, 250, 0.45);
+  }
+}
+
+/* ---- Keyframed motion: transform/opacity only ---- */
+@keyframes core-spin {
+  0% { transform: rotateX(-18deg) rotateY(0deg); }
+  100% { transform: rotateX(-18deg) rotateY(360deg); }
+}
+@keyframes ring-spin-a {
+  0% { transform: rotateX(72deg) rotateZ(0deg); }
+  100% { transform: rotateX(72deg) rotateZ(360deg); }
+}
+@keyframes ring-spin-b {
+  0% { transform: rotateX(72deg) rotateY(18deg) rotateZ(360deg); }
+  100% { transform: rotateX(72deg) rotateY(18deg) rotateZ(0deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(30px, -24px, 0) scale(1.12); opacity: 0.8; }
+}
+@keyframes particle-rise {
+  0% { transform: translateY(14px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.45; }
+}
+
+.animate-core-spin { animation: core-spin 16s linear infinite; }
+.animate-ring-a { animation: ring-spin-a 12s linear infinite; }
+.animate-ring-b { animation: ring-spin-b 18s linear infinite; }
+.animate-float-y { animation: float-y 6s ease-in-out infinite; }
+.animate-orb { animation: orb-drift 14s ease-in-out infinite; }
+.animate-particle { animation: particle-rise 4s ease-in infinite; }
+.animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-core-spin,
+  .animate-ring-a,
+  .animate-ring-b,
+  .animate-float-y,
+  .animate-orb,
+  .animate-particle,
+  .animate-pulse-dot {
+    animation: none;
+  }
+  .animate-particle { opacity: 0.35; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .card {
+    background: #0d1424;
+    backdrop-filter: none;
   }
 }
 
@@ -50,12 +201,12 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: #0d1424;
 }
 ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+  background: #27344f;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: #3b82f6;
 }
