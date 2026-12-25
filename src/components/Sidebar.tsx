@@ -33,16 +33,24 @@ const menuItems: { id: Page; label: string; icon: React.ReactNode }[] = [
 
 export default function Sidebar({ currentPage, setCurrentPage, isOpen, setIsOpen }: SidebarProps) {
   return (
-    <aside className={`fixed left-0 top-0 h-full bg-gray-800 border-r border-gray-700 transition-all duration-300 z-50 ${isOpen ? 'w-64' : 'w-16'}`}>
+    <>
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          onClick={() => setIsOpen(false)}
+          aria-hidden
+        />
+      )}
+    <aside className={`fixed left-0 top-0 h-full bg-panel/90 backdrop-blur-xl border-r border-white/10 transition-all duration-300 z-50 ${isOpen ? 'w-64' : 'w-16'}`}>
       {/* Logo */}
-      <div className="flex items-center gap-3 px-4 py-5 border-b border-gray-700">
-        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+      <div className="flex items-center gap-3 px-4 py-5 border-b border-white/10">
+        <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-[0_0_18px_rgba(59,130,246,0.5)]">
           <Shield size={18} className="text-white" />
         </div>
         {isOpen && (
           <div className="overflow-hidden">
-            <h1 className="text-lg font-bold text-white whitespace-nowrap">API Verify</h1>
-            <p className="text-xs text-gray-400">PHP & MySQL</p>
+            <h1 className="font-display text-lg font-bold text-white whitespace-nowrap">API Verify</h1>
+            <p className="text-xs text-slate-400">PHP & MySQL</p>
           </div>
         )}
       </div>
@@ -53,7 +61,10 @@ export default function Sidebar({ currentPage, setCurrentPage, isOpen, setIsOpen
           <div
             key={item.id}
             className={`sidebar-link ${currentPage === item.id ? 'active' : ''}`}
-            onClick={() => setCurrentPage(item.id)}
+            onClick={() => {
+              setCurrentPage(item.id);
+              if (window.innerWidth < 768) setIsOpen(false);
+            }}
             title={!isOpen ? item.label : undefined}
           >
             <span className="flex-shrink-0">{item.icon}</span>
@@ -65,10 +76,12 @@ export default function Sidebar({ currentPage, setCurrentPage, isOpen, setIsOpen
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="absolute bottom-4 right-3 w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"
+        aria-label={isOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+        className="absolute bottom-4 right-3 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
       >
         {isOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
       </button>
     </aside>
+    </>
   );
 }
